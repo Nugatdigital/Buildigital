@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Digital | Facebook Ads · Google Ads · Web Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;
+  --surface:#0f1320;
+  --card:#141b2d;
+  --card2:#1a2238;
+  --blue:#3b82f6;
+  --blue-light:#60a5fa;
+  --gold:#f59e0b;
+  --gold-light:#fbbf24;
+  --green:#10b981;
+  --text:#f0f4ff;
+  --muted:#8b9cc4;
+  --border:#1e2d4a;
+  --radius:14px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 5%;
+  background:rgba(7,9,15,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.4rem;font-weight:700;
+  color:var(--text);letter-spacing:-0.5px;
+}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  background:var(--blue);color:#fff;
+  border:none;padding:.55rem 1.3rem;
+  border-radius:8px;font-weight:600;font-size:.875rem;
+  cursor:pointer;text-decoration:none;transition:background .2s;
+}
+.nav-cta:hover{background:#2563eb}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:7rem 5% 5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(59,130,246,.15) 0%,transparent 70%);
+  top:-100px;left:50%;transform:translateX(-50%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(245,158,11,.08) 0%,transparent 70%);
+  bottom:0;right:10%;
+  pointer-events:none;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);
+  color:var(--blue-light);border-radius:50px;
+  padding:.4rem 1rem;font-size:.8rem;font-weight:600;
+  margin-bottom:1.5rem;letter-spacing:.5px;
+  text-transform:uppercase;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(2.4rem,6vw,4.5rem);
+  font-weight:700;
+  letter-spacing:-1.5px;
+  max-width:850px;
+  margin-bottom:1.2rem;
+}
+.hero h1 .blue{color:var(--blue)}
+.hero h1 .gold{color:var(--gold)}
+.hero-sub{
+  color:var(--muted);font-size:1.1rem;
+  max-width:560px;margin:0 auto 2.5rem;line-height:1.7;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:3.5rem}
+.btn-primary{
+  background:var(--blue);color:#fff;
+  border:none;padding:.85rem 2rem;
+  border-radius:10px;font-weight:600;font-size:1rem;
+  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:transform .2s,background .2s;
+}
+.btn-primary:hover{background:#2563eb;transform:translateY(-2px)}
+.btn-secondary{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);padding:.85rem 2rem;
+  border-radius:10px;font-weight:500;font-size:1rem;
+  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:transform .2s,border-color .2s;
+}
+.btn-secondary:hover{border-color:var(--muted);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:3rem;flex-wrap:wrap;justify-content:center;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--blue-light),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-label{color:var(--muted);font-size:.8rem;font-weight:500;margin-top:.2rem;letter-spacing:.5px;text-transform:uppercase}
+
+/* SECTION COMMON */
+section{padding:6rem 5%}
+.section-label{
+  color:var(--blue);font-size:.8rem;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.8rem;
+}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;
+  letter-spacing:-1px;margin-bottom:1rem;
+}
+.section-sub{color:var(--muted);font-size:1rem;max-width:520px;line-height:1.7}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+
+/* SERVICES */
+.services{background:var(--surface)}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.service-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2rem;
+  position:relative;overflow:hidden;
+  transition:transform .3s,border-color .3s;
+}
+.service-card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.service-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  opacity:0;transition:opacity .3s;
+}
+.service-card:hover::before{opacity:1}
+.card-fb::before{background:linear-gradient(90deg,#1877F2,#42b72a)}
+.card-google::before{background:linear-gradient(90deg,#EA4335,#FBBC04,#34A853,#4285F4)}
+.card-web::before{background:linear-gradient(90deg,var(--blue),var(--gold))}
+.service-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.2rem;
+}
+.icon-fb{background:rgba(24,119,242,.15)}
+.icon-google{background:rgba(234,67,53,.15)}
+.icon-web{background:rgba(59,130,246,.15)}
+.service-card h3{font-size:1.2rem;font-weight:700;margin-bottom:.7rem}
+.service-card p{color:var(--muted);font-size:.9rem;line-height:1.7}
+.service-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.tag{
+  background:rgba(59,130,246,.1);color:var(--blue-light);
+  border:1px solid rgba(59,130,246,.2);
+  padding:.25rem .7rem;border-radius:50px;font-size:.75rem;font-weight:500;
+}
+
+/* STATS BAR */
+.stats-bar{
+  background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:3rem 5%;
+}
+.stats-inner{
+  display:flex;align-items:center;justify-content:space-around;
+  flex-wrap:wrap;gap:2rem;
+}
+.bar-stat{text-align:center}
+.bar-stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.5rem;font-weight:700;color:var(--text);
+}
+.bar-stat-num .accent{color:var(--gold)}
+.bar-stat-label{color:var(--muted);font-size:.85rem;margin-top:.3rem}
+.stat-divider{width:1px;height:50px;background:var(--border)}
+
+/* WHY */
+.why-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.8rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.why-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.5rem;font-weight:700;
+  color:rgba(59,130,246,.2);line-height:1;
+}
+.why-card h3{font-size:1.05rem;font-weight:600}
+.why-card p{color:var(--muted);font-size:.88rem;line-height:1.7}
+
+/* REVIEWS */
+.reviews{background:var(--surface)}
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.review-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.8rem;
+}
+.stars{color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:1rem}
+.review-text{color:#c4cfe8;font-size:.9rem;line-height:1.75;margin-bottom:1.2rem;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:.8rem}
+.reviewer-avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.8rem;color:#fff;flex-shrink:0;
+}
+.reviewer-name{font-weight:600;font-size:.88rem}
+.reviewer-role{color:var(--muted);font-size:.78rem;margin-top:.1rem}
+.flag{font-size:.85rem;margin-left:.3rem}
+
+/* CTA SECTION */
+.cta-section{
+  text-align:center;
+  background:linear-gradient(135deg,rgba(59,130,246,.08) 0%,rgba(245,158,11,.06) 100%);
+  border-top:1px solid var(--border);
+}
+.cta-section h2{font-size:clamp(2rem,4vw,3rem);max-width:700px;margin:0 auto 1rem;letter-spacing:-1px}
+.cta-section p{color:var(--muted);max-width:480px;margin:0 auto 2.5rem}
+.cta-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-wa{
+  background:#25D366;color:#fff;
+  border:none;padding:.85rem 2rem;
+  border-radius:10px;font-weight:600;font-size:1rem;
+  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.6rem;
+  transition:transform .2s,background .2s;
+}
+.btn-wa:hover{background:#20bd5a;transform:translateY(-2px)}
+.btn-email{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);padding:.85rem 2rem;
+  border-radius:10px;font-weight:500;font-size:1rem;
+  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:transform .2s,border-color .2s;
+}
+.btn-email:hover{border-color:var(--muted);transform:translateY(-2px)}
+.contact-chips{
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2rem;
+}
+.chip{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:.5rem 1rem;font-size:.85rem;color:var(--muted);
+}
+.chip strong{color:var(--text)}
+
+/* FOOTER */
+footer{
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:2rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem}
+.footer-logo span{color:var(--blue)}
+footer p{color:var(--muted);font-size:.8rem}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:var(--muted);font-size:.8rem;text-decoration:none}
+.footer-links a:hover{color:var(--text)}
+
+/* WA FLOAT BTN */
+.wa-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:200;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  text-decoration:none;
+  transition:transform .2s;
+  animation:float 3s ease-in-out infinite;
+}
+.wa-float:hover{transform:scale(1.1)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .stat-divider{display:none}
+  .hero h1{letter-spacing:-1px}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Build<span>Digital</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/19709063791" class="nav-cta" target="_blank">Get Free Audit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge"><span class="badge-dot"></span> Available for New Clients</div>
+  <h1>We Run Ads That <span class="blue">Generate Leads</span> &amp; Build Sites That <span class="gold">Convert</span></h1>
+  <p class="hero-sub">Facebook Ads · Google Ads · Website Design — helping businesses in Nigeria, Europe, and the USA grow faster with digital marketing that actually works.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/19709063791" class="btn-primary" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Me Now
+    </a>
+    <a href="#services" class="btn-secondary">See My Services →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Clients Served</div></div>
+    <div class="stat"><div class="stat-num">$200K+</div><div class="stat-label">Ad Spend Managed</div></div>
+    <div class="stat"><div class="stat-num">3x–10x</div><div class="stat-label">Average ROAS</div></div>
+    <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Client Rating</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="text-center">
+    <div class="section-label">What I Do</div>
+    <h2 class="section-title">Services That Drive Real Results</h2>
+    <p class="section-sub">From paid ads to full website builds — everything your business needs to dominate online.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card card-fb">
+      <div class="service-icon icon-fb">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <h3>Facebook & Instagram Ads</h3>
+      <p>Laser-targeted campaigns that reach your ideal customers and turn scrollers into buyers. From strategy to creative to optimization — I handle it all.</p>
+      <div class="service-tags">
+        <span class="tag">Lead Generation</span>
+        <span class="tag">Retargeting</span>
+        <span class="tag">Lookalike Audiences</span>
+        <span class="tag">Conversion Ads</span>
+      </div>
+    </div>
+    <div class="service-card card-google">
+      <div class="service-icon icon-google">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <h3>Google Ads (PPC)</h3>
+      <p>Appear at the top of Google when your customers are searching for exactly what you offer. High-intent traffic that converts — no wasted budget.</p>
+      <div class="service-tags">
+        <span class="tag">Search Ads</span>
+        <span class="tag">Display Network</span>
+        <span class="tag">YouTube Ads</span>
+        <span class="tag">Shopping Ads</span>
+      </div>
+    </div>
+    <div class="service-card card-web">
+      <div class="service-icon icon-web">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <h3>Website Design</h3>
+      <p>Fast, mobile-ready websites and landing pages built to turn visitors into leads. No cookie-cutter templates — every site is built with conversion in mind.</p>
+      <div class="service-tags">
+        <span class="tag">Landing Pages</span>
+        <span class="tag">Business Websites</span>
+        <span class="tag">E-commerce</span>
+        <span class="tag">Mobile Optimized</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="bar-stat">
+      <div class="bar-stat-num"><span class="accent">$200K+</span></div>
+      <div class="bar-stat-label">Ad Spend Managed</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="bar-stat">
+      <div class="bar-stat-num">50<span class="accent">+</span></div>
+      <div class="bar-stat-label">Businesses Helped</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="bar-stat">
+      <div class="bar-stat-num">🇳🇬 🇺🇸 🇬🇧 🇪🇺</div>
+      <div class="bar-stat-label">Clients Worldwide</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="bar-stat">
+      <div class="bar-stat-num">3<span class="accent">–10x</span></div>
+      <div class="bar-stat-label">Average Return on Ad Spend</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="bar-stat">
+      <div class="bar-stat-num">24<span class="accent">hr</span></div>
+      <div class="bar-stat-label">Response Time</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="text-center" style="margin-bottom:1rem">
+    <div class="section-label">Why Build Digital</div>
+    <h2 class="section-title">Why Clients Trust Me</h2>
+    <p class="section-sub">I don't just run ads — I grow businesses. Here's what sets me apart.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Results-First Approach</h3>
+      <p>Every campaign is built around one goal — return on investment. I don't chase vanity metrics. I chase revenue, leads, and real business growth.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>Full Transparency</h3>
+      <p>You'll always know where your money is going. Detailed reports, honest communication, and zero hidden fees — always.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>Global Experience</h3>
+      <p>I've run campaigns for businesses in Nigeria, the USA, the UK, and Europe — so I understand how to target and convert audiences across different markets.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h3>Fast Turnaround</h3>
+      <p>Time is money. Most campaigns go live within 48 hours of briefing. Websites are delivered on time, every time — no endless waiting.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <h3>Done-For-You Service</h3>
+      <p>You focus on running your business — I handle strategy, creatives, targeting, optimization, and reporting from start to finish.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <h3>Affordable Pricing</h3>
+      <p>Agency-level results without agency-level pricing. Flexible packages designed for startups, SMEs, and established businesses alike.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="text-center">
+    <div class="section-label">Client Reviews</div>
+    <h2 class="section-title">What Clients Are Saying</h2>
+    <p class="section-sub">Real results from real businesses across Nigeria, USA, and Europe.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Build Digital transformed our roofing business completely. Within 3 weeks of running Facebook Ads with them, our phone was ringing non-stop. We went from 5 leads a month to over 40. Absolutely incredible work."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#1877F2">JM</div>
+        <div>
+          <div class="reviewer-name">James Mitchell <span class="flag">🇺🇸</span></div>
+          <div class="reviewer-role">CEO — Mitchell Roofing, Texas USA</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I hired Build Digital to design my landing page and run Google Ads for my dental clinic. The landing page was ready in 2 days and the Google Ads brought in 25 new patient bookings in the first month. Worth every penny!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#10b981">SA</div>
+        <div>
+          <div class="reviewer-name">Dr. Sarah Adeyemi <span class="flag">🇳🇬</span></div>
+          <div class="reviewer-role">Founder — Adeyemi Dental Clinic, Lagos</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Our e-commerce store was barely getting sales. Build Digital ran Facebook and Instagram ads for us and our monthly revenue tripled in 6 weeks. The targeting was spot on and the creatives were fire. 10/10 recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#8b5cf6">LP</div>
+        <div>
+          <div class="reviewer-name">Lucia Pérez <span class="flag">🇪🇸</span></div>
+          <div class="reviewer-role">Owner — LuStyle Boutique, Madrid</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Professional, fast and incredibly talented. They built my entire business website in 3 days and it looks better than sites I've seen from top agencies. My clients have been complimenting it ever since. Amazing service!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#f59e0b">TK</div>
+        <div>
+          <div class="reviewer-name">Tom Kingsford <span class="flag">🇬🇧</span></div>
+          <div class="reviewer-role">Director — Kingsford Properties, London</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I was skeptical about Facebook Ads but Build Digital proved me wrong. They generated over 80 leads for my real estate business in one month at a cost of less than $5 per lead. I've been working with them ever since."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#ef4444">EO</div>
+        <div>
+          <div class="reviewer-name">Emeka Okafor <span class="flag">🇳🇬</span></div>
+          <div class="reviewer-role">MD — Okafor Real Estate, Abuja</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Hired Build Digital to manage Google Ads for our auto dealership. The leads have been consistent and high quality — people ready to buy, not just browsing. Best digital marketing investment we've made as a business."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#06b6d4">MH</div>
+        <div>
+          <div class="reviewer-name">Marcus Hoffmann <span class="flag">🇩🇪</span></div>
+          <div class="reviewer-role">Owner — AutoElite GmbH, Frankfurt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label">Let's Work Together</div>
+  <h2 class="section-title">Ready to Grow Your Business?</h2>
+  <p>Book a free 30-minute strategy call and find out exactly how I can help you get more leads, more sales, and more revenue — starting this week.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/19709063791" class="btn-wa" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+    <a href="mailto:buildigital62@gmail.com" class="btn-email">
+      ✉ Send Me an Email
+    </a>
+  </div>
+  <div class="contact-chips">
+    <div class="chip">📱 <strong>+234 810 780 4313</strong> (Nigeria)</div>
+    <div class="chip">📱 <strong>+1 970 906 3791</strong> (USA)</div>
+    <div class="chip">✉ <strong>buildigital62@gmail.com</strong></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Build<span>Digital</span></div>
+  <p>© 2025 Build Digital. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BTN -->
+<a href="https://wa.me/19709063791" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
